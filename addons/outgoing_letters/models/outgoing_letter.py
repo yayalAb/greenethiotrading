@@ -164,10 +164,16 @@ class OutgoingLetter(models.Model):
         comp = company or (self.company_id if hasattr(self, 'company_id') and self.company_id else self.env.company)
         if comp.report_header:
             return Markup(comp.report_header)
+        comp_name_am = comp.company_name_am or ''
         comp_name = (comp.name or '').upper()
         addr_parts = [comp.street, comp.street2, comp.city, comp.country_id.name if comp.country_id else '']
         addr_str = ', '.join(filter(None, addr_parts)) or (comp.partner_id.contact_address or '').replace('\n', ', ')
+        am_html = (
+            f'<div style="font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 2px; line-height: 1.25;">{comp_name_am}</div>'
+            if comp_name_am else ''
+        )
         return Markup(
+            f'{am_html}'
             f'<div style="font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #0f172a; margin-bottom: 3px; line-height: 1.25;">{comp_name}</div>'
             f'<div style="font-size: 12px; color: #475569; line-height: 1.4;">{addr_str}</div>'
         )
@@ -286,6 +292,8 @@ class OutgoingLetter(models.Model):
         related='company_id.logo', string='Company Logo', readonly=True)
     company_name = fields.Char(
         related='company_id.name', string='Company Name', readonly=True)
+    company_name_am = fields.Char(
+        related='company_id.company_name_am', string='Company Name (Amharic)', readonly=True)
 
     # Document Layout & Styling (per letter, defaults from company)
     logo = fields.Binary(

@@ -5,6 +5,12 @@
         <field name="model">res.company</field>
         <field name="inherit_id" ref="base.view_company_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]/h1" position="after">
+                <label for="company_name_am" string="Company Name (Amharic)"/>
+                <h2>
+                    <field name="company_name_am" placeholder="e.g. ድርጅቱ ስም (በአማርኛ)"/>
+                </h2>
+            </xpath>
             <xpath expr="//field[@name='currency_id']" position="after">
                 <field name="company_stamp" widget="image" options="{'preview_image': 'company_stamp'}" style="max-width: 120px; max-height: 120px;"/>
             </xpath>

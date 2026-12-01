@@ -187,6 +187,9 @@
                                                 <div t-field="comp.report_header" style="border: none !important; outline: none !important;"/>
                                             </t>
                                             <t t-else="">
+                                                <div t-if="comp.company_name_am" style="font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 2px; line-height: 1.25; border: none !important;">
+                                                    <span t-out="comp.company_name_am"/>
+                                                </div>
                                                 <div style="font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #0f172a; margin-bottom: 3px; line-height: 1.25; border: none !important;">
                                                     <span t-out="(comp.name or '').upper()"/>
                                                 </div>

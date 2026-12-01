@@ -54,6 +54,7 @@
                 <sheet>
                     <!-- Hidden fields Odoo needs -->
                     <field name="title" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
                     <field name="report_layout_id" invisible="1"/>
                     <field name="layout_background" invisible="1"/>
                     <field name="layout_background_image" invisible="1"/>
@@ -108,15 +109,6 @@
                                                 </div>
                                                 <div class="ol_meta_val">
                                                     <field name="date" readonly="state != 'draft'" nolabel="1"/>
-                                                </div>
-                                            </div>
-                                            <div class="ol_meta_row" groups="base.group_multi_company">
-                                                <div class="ol_meta_lbl">
-                                                    <span class="ol_lbl_am">ድርጅት</span>
-                                                    <span class="ol_lbl_en">Company</span>
-                                                </div>
-                                                <div class="ol_meta_val">
-                                                    <field name="company_id" readonly="state != 'draft'" nolabel="1" options="{'no_create': True}"/>
                                                 </div>
                                             </div>
                                         </div>
