@@ -237,7 +237,7 @@
 
                         <!-- Company stamp next to a column of: greeting, signature, personal stamp/name -->
                         <div style="page-break-inside: avoid; margin-top: 28px; width: 100%; text-align: right; padding-right: 15px;">
-                            <div style="display: inline-block; vertical-align: bottom; margin-right: 10px;">
+                            <div style="display: inline-block; vertical-align: bottom; margin-right: 10px; position: relative; top: -30px;">
                                 <img t-if="comp and comp.company_stamp"
                                      t-att-src="image_data_uri(comp.company_stamp)"
                                      style="max-height: 150px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
@@ -251,10 +251,6 @@
                                     <img t-att-src="image_data_uri(o.approver_signature)"
                                          style="max-height: 90px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
                                          alt="Signature"/>
-                                </div>
-                                <div t-if="o.approver_name"
-                                     style="font-size: 12px; font-weight: 700; color: #222; margin-top: 2px;">
-                                    <span t-out="o.approver_name"/>
                                 </div>
                             </div>
                         </div>
