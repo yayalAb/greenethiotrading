@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Print the approver's personal stamp on the left, beside the company stamp
-         (the signature block is on the right). -->
+    <!-- Print the approver's personal stamp directly under the signature. -->
     <template id="report_outgoing_letter_user_stamp" inherit_id="outgoing_letters.report_outgoing_letter">
-        <xpath expr="//div[@name='stamp_column']" position="inside">
+        <xpath expr="//div[@name='stamp_column']/div[@name='approver_signature']" position="after">
             <img t-if="o.approver_stamp"
                  t-att-src="image_data_uri(o.approver_stamp)"
-                 style="max-height: 150px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
+                 style="max-height: 110px; max-width: 200px; object-fit: contain; display: block; margin: 0 auto; border: 0 !important; outline: none !important; box-shadow: none !important;"
                  alt="User Stamp"/>
         </xpath>
     </template>

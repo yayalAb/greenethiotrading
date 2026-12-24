@@ -235,30 +235,28 @@
                             <div t-field="o.content"/>
                         </div>
 
-                        <!-- Stamp (left) and Greeting + Signature + Name (right) -->
-                        <div style="page-break-inside: avoid; margin-top: 28px; width: 100%; overflow: hidden;">
-                            <!-- Stamp: left -->
-                            <div name="stamp_column" style="float: left; width: 45%; text-align: left; padding-left: 10px;">
+                        <!-- Company stamp next to a column of: greeting, signature, personal stamp/name -->
+                        <div style="page-break-inside: avoid; margin-top: 28px; width: 100%; text-align: right; padding-right: 15px;">
+                            <div style="display: inline-block; vertical-align: bottom; margin-right: 10px;">
                                 <img t-if="comp and comp.company_stamp"
                                      t-att-src="image_data_uri(comp.company_stamp)"
                                      style="max-height: 150px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
                                      alt="Company Stamp"/>
                             </div>
-                            <!-- Greeting, signature, name: right -->
-                            <div style="float: right; width: 50%; text-align: center; padding-right: 15px;">
+                            <div name="stamp_column" style="display: inline-block; vertical-align: bottom; text-align: center;">
                                 <div t-if="o.greeting" style="font-weight: 700; font-size: 14.5px; margin-bottom: 4px; color: #1e293b;">
                                     <span t-out="o.greeting"/>
                                 </div>
-                                <img t-if="o.approver_signature"
-                                     t-att-src="image_data_uri(o.approver_signature)"
-                                     style="max-height: 90px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
-                                     alt="Signature"/>
+                                <div name="approver_signature" t-if="o.approver_signature">
+                                    <img t-att-src="image_data_uri(o.approver_signature)"
+                                         style="max-height: 90px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
+                                         alt="Signature"/>
+                                </div>
                                 <div t-if="o.approver_name"
                                      style="font-size: 12px; font-weight: 700; color: #222; margin-top: 2px;">
                                     <span t-out="o.approver_name"/>
                                 </div>
                             </div>
-                            <div style="clear: both;"></div>
                         </div>
 
                     </div>
