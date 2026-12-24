@@ -3,7 +3,7 @@
     <!-- Print the approver's personal stamp on the left, beside the company stamp
          (the signature block is on the right). -->
     <template id="report_outgoing_letter_user_stamp" inherit_id="outgoing_letters.report_outgoing_letter">
-        <xpath expr="//img[@alt='Company Stamp']" position="after">
+        <xpath expr="//div[@name='stamp_column']" position="inside">
             <img t-if="o.approver_stamp"
                  t-att-src="image_data_uri(o.approver_stamp)"
                  style="max-height: 150px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"

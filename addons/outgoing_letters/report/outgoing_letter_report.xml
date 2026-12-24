@@ -238,7 +238,7 @@
                         <!-- Stamp (left) and Greeting + Signature + Name (right) -->
                         <div style="page-break-inside: avoid; margin-top: 28px; width: 100%; overflow: hidden;">
                             <!-- Stamp: left -->
-                            <div style="float: left; width: 45%; text-align: left; padding-left: 10px;">
+                            <div name="stamp_column" style="float: left; width: 45%; text-align: left; padding-left: 10px;">
                                 <img t-if="comp and comp.company_stamp"
                                      t-att-src="image_data_uri(comp.company_stamp)"
                                      style="max-height: 150px; max-width: 200px; object-fit: contain; border: 0 !important; outline: none !important; box-shadow: none !important;"
