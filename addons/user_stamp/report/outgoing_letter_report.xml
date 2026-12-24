@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Print the approver's personal stamp above the signature, overlapping it by 30px
+         (about 30% of the stamp height). The signature (z-index 20) is drawn on top. -->
+    <template id="report_outgoing_letter_user_stamp" inherit_id="outgoing_letters.report_outgoing_letter">
+        <xpath expr="//div[@t-if='o.approver_signature']" position="inside">
+            <div t-if="o.approver_stamp"
+                 style="position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: -30px; text-align: center; z-index: 10; line-height: 0;">
+                <img t-att-src="image_data_uri(o.approver_stamp)"
+                     style="max-height: 100px; max-width: 160px; object-fit: contain; vertical-align: bottom; border: 0 !important; outline: none !important; box-shadow: none !important;"
+                     alt="User Stamp"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

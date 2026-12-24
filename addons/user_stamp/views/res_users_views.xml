@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Admin user form: stamp in the "Digital Signatures" group, next to the signature -->
+    <record id="view_users_form_inherit_user_stamp" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.user_stamp</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sign']/field[@name='sign_signature']" position="after">
+                <field name="user_stamp" widget="image" options="{'preview_image': 'user_stamp', 'size': [0, 150]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- My Preferences form -->
+    <record id="view_users_form_simple_modif_inherit_user_stamp" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.inherit.user_stamp</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="priority">150</field>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sign']/field[@name='sign_signature']" position="after">
+                <field name="user_stamp" widget="image" options="{'preview_image': 'user_stamp', 'size': [0, 90]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
